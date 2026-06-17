@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige Estates - Luxury Real Estate</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <nav class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <img src="images/logo.svg" alt="Prestige Estates" class="logo-icon">
+                <span>Prestige Estates</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="scroll-container" id="scrollContainer">
+        <!-- Hero Section -->
+        <section class="section hero" id="hero">
+            <div class="hero-bg-shapes">
+                <img src="images/shape-circle.svg" alt="" class="shape shape-1" aria-hidden="true">
+                <img src="images/shape-diamond.svg" alt="" class="shape shape-2" aria-hidden="true">
+                <img src="images/shape-circle.svg" alt="" class="shape shape-3" aria-hidden="true">
+            </div>
+            <div class="hero-content animate-on-scroll">
+                <h1 class="hero-title">Discover Luxury<br>Living Redefined</h1>
+                <p class="hero-subtitle">Where elegance meets comfort. Prestige Estates brings you the finest properties in the most sought-after locations worldwide.</p>
+                <div class="hero-buttons">
+                    <a href="#properties" class="btn btn-primary">View Properties</a>
+                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Properties Sold</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Client Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+
+        <!-- Featured Properties Section -->
+        <section class="section properties" id="properties">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">Featured Properties</h2>
+                    <p class="section-subtitle">Handpicked luxury residences that define sophisticated living</p>
+                </div>
+                <div class="properties-grid">
+                    <!-- Property 1 -->
+                    <article class="property-card animate-on-scroll" tabindex="0">
+                        <div class="property-image">
+                            <img src="images/house.svg" alt="Modern Villa in Beverly Hills">
+                            <span class="property-badge">Featured</span>
+                        </div>
+                        <div class="property-info">
+                            <h3>Modern Villa</h3>
+                            <p class="property-location">Beverly Hills, CA</p>
+                            <p class="property-details">5 Bed | 4 Bath | 4,200 sq ft</p>
+                            <p class="property-price">$8,500,000</p>
+                        </div>
+                    </article>
+                    <!-- Property 2 -->
+                    <article class="property-card animate-on-scroll" tabindex="0">
+                        <div class="property-image">
+                            <img src="images/building.svg" alt="Penthouse Suite in Manhattan">
+                            <span class="property-badge">New</span>
+                        </div>
+                        <div class="property-info">
+                            <h3>Penthouse Suite</h3>
+                            <p class="property-location">Manhattan, NY</p>
+                            <p class="property-details">3 Bed | 3 Bath | 3,100 sq ft</p>
+                            <p class="property-price">$12,750,000</p>
+                        </div>
+                    </article>
+                    <!-- Property 3 -->
+                    <article class="property-card animate-on-scroll" tabindex="0">
+                        <div class="property-image">
+                            <img src="images/house.svg" alt="Oceanfront Estate in Malibu">
+                            <span class="property-badge">Exclusive</span>
+                        </div>
+                        <div class="property-info">
+                            <h3>Oceanfront Estate</h3>
+                            <p class="property-location">Malibu, CA</p>
+                            <p class="property-details">6 Bed | 5 Bath | 5,800 sq ft</p>
+                            <p class="property-price">$15,200,000</p>
+                        </div>
+                    </article>
+                    <!-- Property 4 -->
+                    <article class="property-card animate-on-scroll" tabindex="0">
+                        <div class="property-image">
+                            <img src="images/building.svg" alt="Luxury Condo in Miami Beach">
+                            <span class="property-badge">Hot</span>
+                        </div>
+                        <div class="property-info">
+                            <h3>Luxury Condo</h3>
+                            <p class="property-location">Miami Beach, FL</p>
+                            <p class="property-details">4 Bed | 3 Bath | 2,800 sq ft</p>
+                            <p class="property-price">$6,900,000</p>
+                        </div>
+                    </article>
+                    <!-- Property 5 -->
+                    <article class="property-card animate-on-scroll" tabindex="0">
+                        <div class="property-image">
+                            <img src="images/house.svg" alt="Historic Mansion in Aspen">
+                        </div>
+                        <div class="property-info">
+                            <h3>Historic Mansion</h3>
+                            <p class="property-location">Aspen, CO</p>
+                            <p class="property-details">7 Bed | 6 Bath | 7,500 sq ft</p>
+                            <p class="property-price">$22,000,000</p>
+                        </div>
+                    </article>
+                    <!-- Property 6 -->
+                    <article class="property-card animate-on-scroll" tabindex="0">
+                        <div class="property-image">
+                            <img src="images/building.svg" alt="Sky Tower Residence in San Francisco">
+                            <span class="property-badge">Premium</span>
+                        </div>
+                        <div class="property-info">
+                            <h3>Sky Tower Residence</h3>
+                            <p class="property-location">San Francisco, CA</p>
+                            <p class="property-details">3 Bed | 2 Bath | 2,400 sq ft</p>
+                            <p class="property-price">$5,400,000</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Services Section -->
+        <section class="section about" id="about">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">Why Choose Us</h2>
+                    <p class="section-subtitle">Unmatched expertise in luxury real estate since 2008</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text animate-on-scroll">
+                        <p>At Prestige Estates, we believe every client deserves a home that reflects their aspirations. Our team of seasoned professionals brings decades of combined experience in luxury property markets across the globe.</p>
+                        <p>We do not just sell homes. We curate lifestyles, matching discerning buyers with properties that embody their vision of excellence.</p>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card animate-on-scroll">
+                            <img src="images/icon-buying.svg" alt="" class="service-icon">
+                            <h3>Property Buying</h3>
+                            <p>Expert guidance through every step of acquiring your dream property, from search to closing.</p>
+                        </div>
+                        <div class="service-card animate-on-scroll">
+                            <img src="images/icon-selling.svg" alt="" class="service-icon">
+                            <h3>Property Selling</h3>
+                            <p>Strategic marketing and negotiation to maximize the value of your premium real estate.</p>
+                        </div>
+                        <div class="service-card animate-on-scroll">
+                            <img src="images/icon-management.svg" alt="" class="service-icon">
+                            <h3>Property Management</h3>
+                            <p>Comprehensive management solutions to protect and grow your real estate investments.</p>
+                        </div>
+                        <div class="service-card animate-on-scroll">
+                            <img src="images/icon-investment.svg" alt="" class="service-icon">
+                            <h3>Investment Consulting</h3>
+                            <p>Data-driven insights and market analysis to guide your luxury property investment strategy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section testimonials" id="testimonials">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">Client Testimonials</h2>
+                    <p class="section-subtitle">Hear from our satisfied clients around the world</p>
+                </div>
+                <div class="testimonials-grid">
+                    <blockquote class="testimonial-card animate-on-scroll">
+                        <p class="testimonial-text">"Prestige Estates made finding our forever home an absolute pleasure. Their attention to detail and understanding of our lifestyle needs was remarkable. We could not be happier with our oceanfront estate."</p>
+                        <footer class="testimonial-author">
+                            <div class="author-info">
+                                <cite class="author-name">Jonathan & Sarah Mitchell</cite>
+                                <span class="author-location">Malibu, California</span>
+                            </div>
+                        </footer>
+                    </blockquote>
+                    <blockquote class="testimonial-card animate-on-scroll">
+                        <p class="testimonial-text">"The investment consulting team at Prestige Estates helped me build a real estate portfolio that has consistently outperformed the market. Their expertise in luxury properties is unmatched."</p>
+                        <footer class="testimonial-author">
+                            <div class="author-info">
+                                <cite class="author-name">Robert Chen</cite>
+                                <span class="author-location">San Francisco, California</span>
+                            </div>
+                        </footer>
+                    </blockquote>
+                    <blockquote class="testimonial-card animate-on-scroll">
+                        <p class="testimonial-text">"Selling our penthouse in Manhattan seemed daunting, but the Prestige team handled everything flawlessly. They secured a buyer at above asking price within just three weeks."</p>
+                        <footer class="testimonial-author">
+                            <div class="author-info">
+                                <cite class="author-name">Alexandra Whitfield</cite>
+                                <span class="author-location">Manhattan, New York</span>
+                            </div>
+                        </footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact" id="contact">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">Get in Touch</h2>
+                    <p class="section-subtitle">Ready to find your perfect property? Let us help you begin the journey.</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info animate-on-scroll">
+                        <div class="contact-item">
+                            <img src="images/icon-location.svg" alt="" class="contact-icon">
+                            <div>
+                                <h4>Visit Us</h4>
+                                <p>1200 Sunset Boulevard, Suite 400<br>Beverly Hills, CA 90210</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <img src="images/icon-phone.svg" alt="" class="contact-icon">
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>(310) 555-0192</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <img src="images/icon-email.svg" alt="" class="contact-icon">
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>hello@prestigeestates.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="contact-form animate-on-scroll" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your ideal property..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                        <p class="form-demo-notice">This is a demo form. Messages are not delivered.</p>
+                        <div id="formStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <img src="images/logo.svg" alt="Prestige Estates" class="footer-logo">
+                    <p>Defining luxury living since 2008. Your trusted partner in premium real estate.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#properties">Properties</a></li>
+                        <li><a href="#about">Services</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h4>Services</h4>
+                    <ul>
+                        <li>Property Buying</li>
+                        <li>Property Selling</li>
+                        <li>Property Management</li>
+                        <li>Investment Consulting</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Prestige Estates. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
