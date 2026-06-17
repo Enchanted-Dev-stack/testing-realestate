@@ -1,292 +1,263 @@
-/* ============================================
-   PRESTIGE ESTATES - Main JavaScript
-   Intersection Observer fallback, smooth scroll,
-   mobile menu, and scroll progress indicator
-   ============================================ */
-
+/* ============================================================
+   MERIDIAN — scroll engine
+   - Global scroll progress drives 3 persistent follower elements
+   - Reveal on enter, count-up stats, horizontal pinned collection,
+     parallax panels, marquee drift, nav state, mobile menu, form
+   ============================================================ */
 (function () {
     'use strict';
 
-    // ----- DOM Elements -----
-    const scrollProgress = document.getElementById('scrollProgress');
-    const navbar = document.getElementById('navbar');
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('navLinks');
-    const scrollContainer = document.getElementById('scrollContainer');
-    const contactForm = document.getElementById('contactForm');
-    const sections = document.querySelectorAll('.section');
-    const navAnchors = document.querySelectorAll('.nav-links a');
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var lerp = function (a, b, t) { return a + (b - a) * t; };
+    var clamp = function (v, min, max) { return Math.min(max, Math.max(min, v)); };
 
-    // ----- Scroll Progress Indicator -----
-    function updateScrollProgress() {
-        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        var scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        var progress = (scrollTop / scrollHeight) * 100;
+    // ---------- Elements ----------
+    var progressBar = document.getElementById('progressBar');
+    var nav = document.getElementById('nav');
+    var navToggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    var followersLayer = document.getElementById('followers');
+    var orb = document.querySelector('[data-follower="orb"]');
+    var ring = document.querySelector('[data-follower="ring"]');
+    var blade = document.querySelector('[data-follower="blade"]');
+    var collection = document.getElementById('collection');
+    var collectionTrack = document.getElementById('collectionTrack');
+    var marqueeTrack = document.getElementById('marqueeTrack');
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
 
-        // Only update via JS if CSS scroll-driven animations are not supported
-        if (!CSS.supports('animation-timeline', 'scroll()')) {
-            scrollProgress.style.width = progress + '%';
+    // Smoothed scroll progress (0..1) for organic follower motion
+    var targetProgress = 0;
+    var smoothProgress = 0;
+
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+
+    // ---------- Global progress ----------
+    function computeProgress() {
+        var max = document.documentElement.scrollHeight - vh;
+        var y = window.pageYOffset || document.documentElement.scrollTop;
+        targetProgress = max > 0 ? clamp(y / max, 0, 1) : 0;
+        if (progressBar) progressBar.style.width = (targetProgress * 100) + '%';
+    }
+
+    // ---------- The 3 followers ----------
+    // Each maps the eased global progress to a path of transforms so they
+    // visibly travel, scale, rotate and shift across the WHOLE page.
+    function renderFollowers(p) {
+        if (prefersReduced || !followersLayer) return;
+
+        // ORB: drifts from top-left down toward center-right, gently breathing
+        if (orb) {
+            var ox = lerp(-vw * 0.12, vw * 0.62, p);
+            var oy = lerp(-vh * 0.05, vh * 0.72, p) + Math.sin(p * Math.PI * 2) * vh * 0.05;
+            var oScale = lerp(0.8, 1.5, Math.sin(p * Math.PI)); // grows then shrinks
+            var oHue = lerp(0, 40, p);
+            orb.style.transform = 'translate3d(' + ox + 'px,' + oy + 'px,0) scale(' + oScale + ')';
+            orb.style.opacity = lerp(0.9, 0.55, p);
+            orb.style.filter = 'hue-rotate(' + oHue + 'deg)';
+        }
+
+        // RING: stays near center, rotates continuously and pulses scale with hue shift
+        if (ring) {
+            var rRot = p * 540;                       // 1.5 turns over the page
+            var rScale = lerp(0.7, 2.2, p);           // expands as you descend
+            var rx = lerp(-vw * 0.18, vw * 0.18, Math.sin(p * Math.PI));
+            ring.style.transform = 'translate(-50%,-50%) translate3d(' + rx + 'px,0,0) rotate(' + rRot + 'deg) scale(' + rScale + ')';
+            ring.style.opacity = lerp(0.55, 0.18, p);
+        }
+
+        // BLADE: sweeps from right edge across to the left, tilting as it goes
+        if (blade) {
+            var bx = lerp(vw * 0.05, -vw * 0.78, p);
+            var by = lerp(-vh * 0.1, vh * 0.25, p);
+            var bRot = lerp(8, -26, p);
+            blade.style.transform = 'translate3d(' + bx + 'px,' + by + 'px,0) rotate(' + bRot + 'deg)';
+            blade.style.opacity = lerp(0.35, 0.7, Math.sin(p * Math.PI));
         }
     }
 
-    // ----- Navbar Scroll Effect -----
-    function handleNavbarScroll() {
-        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        if (scrollTop > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+    // ---------- Horizontal pinned collection ----------
+    // While the tall .collection section is in view, translate the track
+    // horizontally in proportion to how far we've scrolled through it.
+    function renderCollection() {
+        if (!collection || !collectionTrack) return;
+        var rect = collection.getBoundingClientRect();
+        var total = collection.offsetHeight - vh; // scrollable distance within pin
+        if (total <= 0) return;
+        var progressed = clamp(-rect.top / total, 0, 1);
+        var maxShift = Math.max(0, collectionTrack.scrollWidth - vw + 80);
+        collectionTrack.style.transform = 'translate3d(' + (-progressed * maxShift) + 'px,0,0)';
+    }
+
+    // ---------- Parallax panels ----------
+    function renderParallax() {
+        if (prefersReduced) return;
+        for (var i = 0; i < panels.length; i++) {
+            var el = panels[i];
+            var speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+            var rect = el.getBoundingClientRect();
+            var center = rect.top + rect.height / 2;
+            var offset = (center - vh / 2) * speed;
+            var fill = el.querySelector('.panel__fill');
+            if (fill) fill.style.transform = 'translate3d(0,' + offset + 'px,0)';
         }
     }
 
-    // ----- Active Navigation Link -----
-    function updateActiveNavLink() {
-        var scrollPosition = window.pageYOffset + window.innerHeight / 3;
-
-        sections.forEach(function (section) {
-            var sectionTop = section.offsetTop;
-            var sectionHeight = section.offsetHeight;
-            var sectionId = section.getAttribute('id');
-
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                navAnchors.forEach(function (anchor) {
-                    anchor.classList.remove('active');
-                    if (anchor.getAttribute('href') === '#' + sectionId) {
-                        anchor.classList.add('active');
-                    }
-                });
-            }
-        });
+    // ---------- Marquee drift (tie speed slightly to scroll) ----------
+    var marqueeX = 0;
+    function renderMarquee(dt) {
+        if (!marqueeTrack || prefersReduced) return;
+        marqueeX -= dt * 0.04; // base drift
+        var half = marqueeTrack.scrollWidth / 2;
+        if (half > 0 && -marqueeX >= half) marqueeX += half;
+        marqueeTrack.style.transform = 'translate3d(' + marqueeX + 'px,0,0)';
     }
 
-    // ----- Mobile Menu Toggle -----
-    function openMobileMenu() {
-        hamburger.classList.add('active');
-        navLinks.classList.add('open');
-        hamburger.setAttribute('aria-expanded', 'true');
-        navLinks.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-
-        // Focus first link in menu
-        var firstLink = navLinks.querySelector('a');
-        if (firstLink) firstLink.focus();
+    // ---------- Main RAF loop ----------
+    var lastT = performance.now();
+    function loop(now) {
+        var dt = now - lastT; lastT = now;
+        smoothProgress = lerp(smoothProgress, targetProgress, 0.08);
+        renderFollowers(smoothProgress);
+        renderCollection();
+        renderParallax();
+        renderMarquee(dt);
+        requestAnimationFrame(loop);
     }
 
-    function closeMobileMenu() {
-        hamburger.classList.remove('active');
-        navLinks.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        navLinks.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        hamburger.focus();
+    // ---------- Nav scroll state ----------
+    function onScroll() {
+        computeProgress();
+        if (nav) nav.classList.toggle('is-scrolled', window.pageYOffset > 40);
     }
 
-    function toggleMobileMenu() {
-        if (navLinks.classList.contains('open')) {
-            closeMobileMenu();
-        } else {
-            openMobileMenu();
-        }
-    }
-
-    // Initialize ARIA attributes
-    hamburger.setAttribute('aria-expanded', 'false');
-    hamburger.setAttribute('aria-controls', 'navLinks');
-    navLinks.setAttribute('aria-hidden', 'true');
-
-    hamburger.addEventListener('click', toggleMobileMenu);
-
-    // Close menu when a nav link is clicked
-    navAnchors.forEach(function (anchor) {
-        anchor.addEventListener('click', function () {
-            closeMobileMenu();
-        });
-    });
-
-    // Close menu on Escape key
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-            closeMobileMenu();
-        }
-    });
-
-    // Focus trap within open mobile menu
-    navLinks.addEventListener('keydown', function (e) {
-        if (e.key !== 'Tab' || !navLinks.classList.contains('open')) return;
-
-        var focusableElements = navLinks.querySelectorAll('a, button');
-        if (focusableElements.length === 0) return;
-
-        var firstFocusable = focusableElements[0];
-        var lastFocusable = focusableElements[focusableElements.length - 1];
-
-        if (e.shiftKey) {
-            if (document.activeElement === firstFocusable) {
-                e.preventDefault();
-                lastFocusable.focus();
-            }
-        } else {
-            if (document.activeElement === lastFocusable) {
-                e.preventDefault();
-                firstFocusable.focus();
-            }
-        }
-    });
-
-    // Close menu on outside click
-    document.addEventListener('click', function (e) {
-        if (navLinks.classList.contains('open') &&
-            !navLinks.contains(e.target) &&
-            !hamburger.contains(e.target)) {
-            closeMobileMenu();
-        }
-    });
-
-    // ----- Smooth Scroll Navigation -----
-    navAnchors.forEach(function (anchor) {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            var targetId = this.getAttribute('href');
-            var targetSection = document.querySelector(targetId);
-
-            if (targetSection) {
-                var navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 0;
-                var offsetTop = targetSection.offsetTop - navHeight;
-
-                // Temporarily disable scroll-snap during programmatic scroll
-                var container = document.getElementById('scrollContainer');
-                container.style.scrollSnapType = 'none';
-
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-
-                // Re-enable scroll-snap after scrolling finishes
-                setTimeout(function () {
-                    container.style.scrollSnapType = '';
-                }, 1000);
-            }
-        });
-    });
-
-    // ----- Intersection Observer Fallback -----
-    // Only applies if the browser does not support CSS scroll-driven animations
-    function initIntersectionObserver() {
-        if (CSS.supports('animation-timeline', 'scroll()')) {
-            // Browser supports scroll-driven animations natively, no fallback needed
-            // But still make elements visible for the CSS animations
+    // ---------- Reveal on enter ----------
+    function initReveal() {
+        var els = document.querySelectorAll('[data-reveal]');
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+            els.forEach(function (el) { el.classList.add('is-in'); });
             return;
         }
-
-        var observerOptions = {
-            root: null,
-            rootMargin: '0px 0px -10% 0px',
-            threshold: 0.1
-        };
-
-        var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    // Once visible, stop observing for performance
-                    observer.unobserve(entry.target);
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                    e.target.classList.add('is-in');
+                    io.unobserve(e.target);
                 }
             });
-        }, observerOptions);
-
-        // Observe all elements that should animate on scroll
-        var animateElements = document.querySelectorAll('.animate-on-scroll');
-        animateElements.forEach(function (el) {
-            observer.observe(el);
+        }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+        els.forEach(function (el, i) {
+            // small stagger for siblings
+            el.style.transitionDelay = (i % 6) * 60 + 'ms';
+            io.observe(el);
         });
     }
 
-    // ----- Parallax Effect for Hero (fallback for non-scroll-timeline browsers) -----
-    function initParallaxFallback() {
-        if (CSS.supports('animation-timeline', 'scroll()')) {
+    // ---------- Count-up stats ----------
+    function initCounters() {
+        var nums = document.querySelectorAll('[data-count]');
+        if (!('IntersectionObserver' in window)) {
+            nums.forEach(function (n) { n.textContent = n.getAttribute('data-count') + (n.getAttribute('data-suffix') || ''); });
             return;
         }
-
-        var shapes = document.querySelectorAll('.hero-bg-shapes .shape');
-
-        function updateParallax() {
-            var scrollTop = window.pageYOffset;
-            shapes.forEach(function (shape, index) {
-                var speed = 0.3 + (index * 0.1);
-                var yPos = scrollTop * speed;
-                shape.style.transform = 'translateY(' + yPos + 'px)';
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                var el = e.target;
+                var target = parseInt(el.getAttribute('data-count'), 10);
+                var suffix = el.getAttribute('data-suffix') || '';
+                var dur = 1600, start = null;
+                function tick(ts) {
+                    if (!start) start = ts;
+                    var t = clamp((ts - start) / dur, 0, 1);
+                    var eased = 1 - Math.pow(1 - t, 3);
+                    el.textContent = Math.round(eased * target) + suffix;
+                    if (t < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+                io.unobserve(el);
             });
-        }
-
-        window.addEventListener('scroll', function () {
-            requestAnimationFrame(updateParallax);
-        }, { passive: true });
+        }, { threshold: 0.5 });
+        nums.forEach(function (n) { io.observe(n); });
     }
 
-    // ----- Contact Form Handler -----
-    if (contactForm) {
-        var formStatus = document.getElementById('formStatus');
-
-        contactForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            var formData = new FormData(contactForm);
-            var name = formData.get('name');
-
-            // Simple visual feedback (no actual backend - this is a demo form)
-            var submitBtn = contactForm.querySelector('button[type="submit"]');
-            var originalText = submitBtn.textContent;
-            submitBtn.textContent = 'Message Sent!';
-            submitBtn.style.background = 'linear-gradient(135deg, #4caf50, #2e7d32)';
-            submitBtn.disabled = true;
-
-            // Update aria-live region for screen reader announcement
-            if (formStatus) {
-                formStatus.textContent = 'Your message has been sent successfully. Note: this is a demo form and messages are not delivered.';
-            }
-
-            setTimeout(function () {
-                submitBtn.textContent = originalText;
-                submitBtn.style.background = '';
-                submitBtn.disabled = false;
-                contactForm.reset();
-                if (formStatus) {
-                    formStatus.textContent = '';
-                }
-            }, 3000);
+    // ---------- Mobile menu ----------
+    function initMenu() {
+        if (!navToggle) return;
+        navToggle.addEventListener('click', function () {
+            var open = nav.classList.toggle('is-open');
+            navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            document.body.style.overflow = open ? 'hidden' : '';
+        });
+        navLinks.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () {
+                nav.classList.remove('is-open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            });
         });
     }
 
-    // ----- Scroll Event Listeners -----
-    var ticking = false;
-
-    window.addEventListener('scroll', function () {
-        if (!ticking) {
+    // ---------- Hero line entrance ----------
+    function initHero() {
+        var lines = document.querySelectorAll('[data-hero-line]');
+        lines.forEach(function (line, i) {
+            line.style.transform = 'translateY(110%)';
+            line.style.transition = 'transform 1.1s cubic-bezier(0.16,1,0.3,1)';
+            line.style.transitionDelay = (0.15 + i * 0.12) + 's';
+        });
+        requestAnimationFrame(function () {
             requestAnimationFrame(function () {
-                updateScrollProgress();
-                handleNavbarScroll();
-                updateActiveNavLink();
-                ticking = false;
+                lines.forEach(function (line) { line.style.transform = 'none'; });
             });
-            ticking = true;
-        }
-    }, { passive: true });
-
-    // ----- Initialize -----
-    function init() {
-        initIntersectionObserver();
-        initParallaxFallback();
-        updateScrollProgress();
-        handleNavbarScroll();
-        updateActiveNavLink();
+        });
     }
 
-    // Run on DOM ready
+    // ---------- Form ----------
+    function initForm() {
+        var form = document.getElementById('contactForm');
+        var note = document.getElementById('formNote');
+        if (!form) return;
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var btn = form.querySelector('button[type="submit"]');
+            var original = btn.textContent;
+            btn.textContent = 'Enquiry sent ✓';
+            btn.style.background = 'var(--accent)';
+            if (note) note.textContent = 'Thank you — this is a demo, so nothing was actually sent.';
+            setTimeout(function () {
+                btn.textContent = original;
+                btn.style.background = '';
+                form.reset();
+                if (note) note.textContent = 'Demo form — submissions are not delivered.';
+            }, 2600);
+        });
+    }
+
+    // ---------- Resize ----------
+    function onResize() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        computeProgress();
+    }
+
+    // ---------- Init ----------
+    function init() {
+        if (!prefersReduced) initHero();
+        initReveal();
+        initCounters();
+        initMenu();
+        initForm();
+        computeProgress();
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onResize);
+        requestAnimationFrame(loop);
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
     } else {
         init();
     }
-
 })();

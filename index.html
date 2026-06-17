@@ -3,325 +3,316 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prestige Estates - Luxury Real Estate</title>
+    <title>MERIDIAN — Architectural Living</title>
+    <meta name="description" content="Meridian curates the world's most extraordinary residences. A modern, scroll-driven journey through architectural living.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
-    <!-- Scroll Progress Indicator -->
-    <div class="scroll-progress" id="scrollProgress"></div>
+    <!-- ====== Scroll progress bar ====== -->
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
-    <!-- Navigation -->
-    <header class="navbar" id="navbar">
-        <nav class="nav-container">
-            <a href="#hero" class="nav-logo">
-                <img src="images/logo.svg" alt="Prestige Estates" class="logo-icon">
-                <span>Prestige Estates</span>
-            </a>
-            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#properties">Properties</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#testimonials">Testimonials</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+    <!-- ====== 3 persistent scroll-following elements ====== -->
+    <!-- These live in a fixed layer and transform across the WHOLE page based on global scroll progress -->
+    <div class="followers" id="followers" aria-hidden="true">
+        <div class="follower follower--orb" data-follower="orb">
+            <div class="follower__inner"></div>
+        </div>
+        <div class="follower follower--ring" data-follower="ring">
+            <svg viewBox="0 0 200 200" width="200" height="200">
+                <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 8"/>
+            </svg>
+        </div>
+        <div class="follower follower--blade" data-follower="blade">
+            <div class="follower__blade-shape"></div>
+        </div>
+    </div>
+
+    <!-- ====== Navigation ====== -->
+    <header class="nav" id="nav">
+        <a href="#hero" class="nav__brand">
+            <span class="nav__mark">◆</span>
+            <span>MERIDIAN</span>
+        </a>
+        <nav class="nav__links" id="navLinks">
+            <a href="#collection">Collection</a>
+            <a href="#process">Process</a>
+            <a href="#showcase">Showcase</a>
+            <a href="#voices">Voices</a>
+            <a href="#contact" class="nav__cta">Enquire</a>
         </nav>
+        <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span>
+        </button>
     </header>
 
-    <main class="scroll-container" id="scrollContainer">
-        <!-- Hero Section -->
-        <section class="section hero" id="hero">
-            <div class="hero-bg-shapes">
-                <img src="images/shape-circle.svg" alt="" class="shape shape-1" aria-hidden="true">
-                <img src="images/shape-diamond.svg" alt="" class="shape shape-2" aria-hidden="true">
-                <img src="images/shape-circle.svg" alt="" class="shape shape-3" aria-hidden="true">
+    <main>
+        <!-- ====== HERO ====== -->
+        <section class="hero" id="hero">
+            <div class="hero__label reveal" data-reveal>
+                <span class="line"></span> Architectural Living · Est. 2008
             </div>
-            <div class="hero-content animate-on-scroll">
-                <h1 class="hero-title">Discover Luxury<br>Living Redefined</h1>
-                <p class="hero-subtitle">Where elegance meets comfort. Prestige Estates brings you the finest properties in the most sought-after locations worldwide.</p>
-                <div class="hero-buttons">
-                    <a href="#properties" class="btn btn-primary">View Properties</a>
-                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-number">500+</span>
-                        <span class="stat-label">Properties Sold</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">15+</span>
-                        <span class="stat-label">Years Experience</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">98%</span>
-                        <span class="stat-label">Client Satisfaction</span>
-                    </div>
-                </div>
+            <h1 class="hero__title">
+                <span class="hero__line" data-hero-line>Spaces that</span>
+                <span class="hero__line hero__line--italic" data-hero-line>breathe with</span>
+                <span class="hero__line" data-hero-line>intention.</span>
+            </h1>
+            <p class="hero__sub reveal" data-reveal>
+                Meridian curates a private collection of the world's most extraordinary
+                residences — where light, material and silence are designed in equal measure.
+            </p>
+            <div class="hero__actions reveal" data-reveal>
+                <a href="#collection" class="btn btn--solid">Explore the collection</a>
+                <a href="#contact" class="btn btn--ghost">Arrange a viewing</a>
             </div>
-            <div class="scroll-indicator">
-                <span>Scroll to explore</span>
-                <div class="scroll-arrow"></div>
+            <div class="hero__scroll" aria-hidden="true">
+                <span>Scroll</span>
+                <span class="hero__scroll-track"><span class="hero__scroll-dot"></span></span>
             </div>
         </section>
 
-        <!-- Featured Properties Section -->
-        <section class="section properties" id="properties">
-            <div class="section-container">
-                <div class="section-header animate-on-scroll">
-                    <h2 class="section-title">Featured Properties</h2>
-                    <p class="section-subtitle">Handpicked luxury residences that define sophisticated living</p>
+        <!-- ====== MARQUEE ====== -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee__track" id="marqueeTrack">
+                <span>Beverly Hills</span><span>◆</span><span>Lake Como</span><span>◆</span>
+                <span>Manhattan</span><span>◆</span><span>Kyoto</span><span>◆</span>
+                <span>Aspen</span><span>◆</span><span>Côte d'Azur</span><span>◆</span>
+                <span>Beverly Hills</span><span>◆</span><span>Lake Como</span><span>◆</span>
+                <span>Manhattan</span><span>◆</span><span>Kyoto</span><span>◆</span>
+                <span>Aspen</span><span>◆</span><span>Côte d'Azur</span><span>◆</span>
+            </div>
+        </div>
+
+        <!-- ====== INTRO / STATS ====== -->
+        <section class="intro" id="intro">
+            <p class="intro__lead reveal" data-reveal>
+                <span class="intro__index">(01)</span>
+                We don't sell property. We compose the rare intersection of place,
+                proportion and feeling — for those who recognise it when they stand inside it.
+            </p>
+            <div class="stats">
+                <div class="stat reveal" data-reveal>
+                    <span class="stat__num" data-count="500" data-suffix="+">0</span>
+                    <span class="stat__label">Residences placed</span>
                 </div>
-                <div class="properties-grid">
-                    <!-- Property 1 -->
-                    <article class="property-card animate-on-scroll" tabindex="0">
-                        <div class="property-image">
-                            <img src="images/house.svg" alt="Modern Villa in Beverly Hills">
-                            <span class="property-badge">Featured</span>
-                        </div>
-                        <div class="property-info">
-                            <h3>Modern Villa</h3>
-                            <p class="property-location">Beverly Hills, CA</p>
-                            <p class="property-details">5 Bed | 4 Bath | 4,200 sq ft</p>
-                            <p class="property-price">$8,500,000</p>
-                        </div>
-                    </article>
-                    <!-- Property 2 -->
-                    <article class="property-card animate-on-scroll" tabindex="0">
-                        <div class="property-image">
-                            <img src="images/building.svg" alt="Penthouse Suite in Manhattan">
-                            <span class="property-badge">New</span>
-                        </div>
-                        <div class="property-info">
-                            <h3>Penthouse Suite</h3>
-                            <p class="property-location">Manhattan, NY</p>
-                            <p class="property-details">3 Bed | 3 Bath | 3,100 sq ft</p>
-                            <p class="property-price">$12,750,000</p>
-                        </div>
-                    </article>
-                    <!-- Property 3 -->
-                    <article class="property-card animate-on-scroll" tabindex="0">
-                        <div class="property-image">
-                            <img src="images/house.svg" alt="Oceanfront Estate in Malibu">
-                            <span class="property-badge">Exclusive</span>
-                        </div>
-                        <div class="property-info">
-                            <h3>Oceanfront Estate</h3>
-                            <p class="property-location">Malibu, CA</p>
-                            <p class="property-details">6 Bed | 5 Bath | 5,800 sq ft</p>
-                            <p class="property-price">$15,200,000</p>
-                        </div>
-                    </article>
-                    <!-- Property 4 -->
-                    <article class="property-card animate-on-scroll" tabindex="0">
-                        <div class="property-image">
-                            <img src="images/building.svg" alt="Luxury Condo in Miami Beach">
-                            <span class="property-badge">Hot</span>
-                        </div>
-                        <div class="property-info">
-                            <h3>Luxury Condo</h3>
-                            <p class="property-location">Miami Beach, FL</p>
-                            <p class="property-details">4 Bed | 3 Bath | 2,800 sq ft</p>
-                            <p class="property-price">$6,900,000</p>
-                        </div>
-                    </article>
-                    <!-- Property 5 -->
-                    <article class="property-card animate-on-scroll" tabindex="0">
-                        <div class="property-image">
-                            <img src="images/house.svg" alt="Historic Mansion in Aspen">
-                        </div>
-                        <div class="property-info">
-                            <h3>Historic Mansion</h3>
-                            <p class="property-location">Aspen, CO</p>
-                            <p class="property-details">7 Bed | 6 Bath | 7,500 sq ft</p>
-                            <p class="property-price">$22,000,000</p>
-                        </div>
-                    </article>
-                    <!-- Property 6 -->
-                    <article class="property-card animate-on-scroll" tabindex="0">
-                        <div class="property-image">
-                            <img src="images/building.svg" alt="Sky Tower Residence in San Francisco">
-                            <span class="property-badge">Premium</span>
-                        </div>
-                        <div class="property-info">
-                            <h3>Sky Tower Residence</h3>
-                            <p class="property-location">San Francisco, CA</p>
-                            <p class="property-details">3 Bed | 2 Bath | 2,400 sq ft</p>
-                            <p class="property-price">$5,400,000</p>
-                        </div>
-                    </article>
+                <div class="stat reveal" data-reveal>
+                    <span class="stat__num" data-count="32" data-suffix="">0</span>
+                    <span class="stat__label">Countries</span>
+                </div>
+                <div class="stat reveal" data-reveal>
+                    <span class="stat__num" data-count="17" data-suffix="">0</span>
+                    <span class="stat__label">Years curating</span>
+                </div>
+                <div class="stat reveal" data-reveal>
+                    <span class="stat__num" data-count="98" data-suffix="%">0</span>
+                    <span class="stat__label">Client retention</span>
                 </div>
             </div>
         </section>
 
-        <!-- About / Services Section -->
-        <section class="section about" id="about">
-            <div class="section-container">
-                <div class="section-header animate-on-scroll">
-                    <h2 class="section-title">Why Choose Us</h2>
-                    <p class="section-subtitle">Unmatched expertise in luxury real estate since 2008</p>
+        <!-- ====== COLLECTION (horizontal scroll, pinned) ====== -->
+        <section class="collection" id="collection">
+            <div class="collection__sticky">
+                <div class="collection__head">
+                    <span class="section-index">(02)</span>
+                    <h2 class="section-title">The<br>Collection</h2>
+                    <p class="collection__hint">Drag · scroll →</p>
                 </div>
-                <div class="about-content">
-                    <div class="about-text animate-on-scroll">
-                        <p>At Prestige Estates, we believe every client deserves a home that reflects their aspirations. Our team of seasoned professionals brings decades of combined experience in luxury property markets across the globe.</p>
-                        <p>We do not just sell homes. We curate lifestyles, matching discerning buyers with properties that embody their vision of excellence.</p>
-                    </div>
-                    <div class="services-grid">
-                        <div class="service-card animate-on-scroll">
-                            <img src="images/icon-buying.svg" alt="" class="service-icon">
-                            <h3>Property Buying</h3>
-                            <p>Expert guidance through every step of acquiring your dream property, from search to closing.</p>
+                <div class="collection__track" id="collectionTrack">
+                    <article class="card">
+                        <div class="card__media" data-tilt style="--img:linear-gradient(135deg,#3a4a3f,#0e1512)">
+                            <img src="images/house.svg" alt="" class="card__icon">
+                            <span class="card__tag">Featured</span>
                         </div>
-                        <div class="service-card animate-on-scroll">
-                            <img src="images/icon-selling.svg" alt="" class="service-icon">
-                            <h3>Property Selling</h3>
-                            <p>Strategic marketing and negotiation to maximize the value of your premium real estate.</p>
+                        <div class="card__body">
+                            <h3>Villa Aria</h3>
+                            <p class="card__loc">Beverly Hills, California</p>
+                            <div class="card__meta"><span>5 Bed</span><span>4 Bath</span><span>4,200 ft²</span></div>
+                            <p class="card__price">$8,500,000</p>
                         </div>
-                        <div class="service-card animate-on-scroll">
-                            <img src="images/icon-management.svg" alt="" class="service-icon">
-                            <h3>Property Management</h3>
-                            <p>Comprehensive management solutions to protect and grow your real estate investments.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card__media" data-tilt style="--img:linear-gradient(135deg,#2b3a4a,#0c1116)">
+                            <img src="images/building.svg" alt="" class="card__icon">
+                            <span class="card__tag">New</span>
                         </div>
-                        <div class="service-card animate-on-scroll">
-                            <img src="images/icon-investment.svg" alt="" class="service-icon">
-                            <h3>Investment Consulting</h3>
-                            <p>Data-driven insights and market analysis to guide your luxury property investment strategy.</p>
+                        <div class="card__body">
+                            <h3>The Cobalt Penthouse</h3>
+                            <p class="card__loc">Manhattan, New York</p>
+                            <div class="card__meta"><span>3 Bed</span><span>3 Bath</span><span>3,100 ft²</span></div>
+                            <p class="card__price">$12,750,000</p>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Testimonials Section -->
-        <section class="section testimonials" id="testimonials">
-            <div class="section-container">
-                <div class="section-header animate-on-scroll">
-                    <h2 class="section-title">Client Testimonials</h2>
-                    <p class="section-subtitle">Hear from our satisfied clients around the world</p>
-                </div>
-                <div class="testimonials-grid">
-                    <blockquote class="testimonial-card animate-on-scroll">
-                        <p class="testimonial-text">"Prestige Estates made finding our forever home an absolute pleasure. Their attention to detail and understanding of our lifestyle needs was remarkable. We could not be happier with our oceanfront estate."</p>
-                        <footer class="testimonial-author">
-                            <div class="author-info">
-                                <cite class="author-name">Jonathan & Sarah Mitchell</cite>
-                                <span class="author-location">Malibu, California</span>
-                            </div>
-                        </footer>
-                    </blockquote>
-                    <blockquote class="testimonial-card animate-on-scroll">
-                        <p class="testimonial-text">"The investment consulting team at Prestige Estates helped me build a real estate portfolio that has consistently outperformed the market. Their expertise in luxury properties is unmatched."</p>
-                        <footer class="testimonial-author">
-                            <div class="author-info">
-                                <cite class="author-name">Robert Chen</cite>
-                                <span class="author-location">San Francisco, California</span>
-                            </div>
-                        </footer>
-                    </blockquote>
-                    <blockquote class="testimonial-card animate-on-scroll">
-                        <p class="testimonial-text">"Selling our penthouse in Manhattan seemed daunting, but the Prestige team handled everything flawlessly. They secured a buyer at above asking price within just three weeks."</p>
-                        <footer class="testimonial-author">
-                            <div class="author-info">
-                                <cite class="author-name">Alexandra Whitfield</cite>
-                                <span class="author-location">Manhattan, New York</span>
-                            </div>
-                        </footer>
-                    </blockquote>
+                    </article>
+                    <article class="card">
+                        <div class="card__media" data-tilt style="--img:linear-gradient(135deg,#4a3f2b,#15110c)">
+                            <img src="images/house.svg" alt="" class="card__icon">
+                            <span class="card__tag">Exclusive</span>
+                        </div>
+                        <div class="card__body">
+                            <h3>Oceanus Estate</h3>
+                            <p class="card__loc">Malibu, California</p>
+                            <div class="card__meta"><span>6 Bed</span><span>5 Bath</span><span>5,800 ft²</span></div>
+                            <p class="card__price">$15,200,000</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card__media" data-tilt style="--img:linear-gradient(135deg,#3a2b4a,#110c15)">
+                            <img src="images/building.svg" alt="" class="card__icon">
+                            <span class="card__tag">Hot</span>
+                        </div>
+                        <div class="card__body">
+                            <h3>Lumen Residences</h3>
+                            <p class="card__loc">Miami Beach, Florida</p>
+                            <div class="card__meta"><span>4 Bed</span><span>3 Bath</span><span>2,800 ft²</span></div>
+                            <p class="card__price">$6,900,000</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card__media" data-tilt style="--img:linear-gradient(135deg,#2b4a3f,#0c1512)">
+                            <img src="images/house.svg" alt="" class="card__icon">
+                            <span class="card__tag">Heritage</span>
+                        </div>
+                        <div class="card__body">
+                            <h3>Alpine Manor</h3>
+                            <p class="card__loc">Aspen, Colorado</p>
+                            <div class="card__meta"><span>7 Bed</span><span>6 Bath</span><span>7,500 ft²</span></div>
+                            <p class="card__price">$22,000,000</p>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section class="section contact" id="contact">
-            <div class="section-container">
-                <div class="section-header animate-on-scroll">
-                    <h2 class="section-title">Get in Touch</h2>
-                    <p class="section-subtitle">Ready to find your perfect property? Let us help you begin the journey.</p>
+        <!-- ====== PROCESS (pinned text reveal) ====== -->
+        <section class="process" id="process">
+            <div class="process__head reveal" data-reveal>
+                <span class="section-index">(03)</span>
+                <h2 class="section-title">A considered<br>process</h2>
+            </div>
+            <div class="process__steps">
+                <div class="step reveal" data-reveal>
+                    <span class="step__num">01</span>
+                    <h3>Listen</h3>
+                    <p>We begin not with listings, but with you — your rhythm, your light, the life you intend to live inside a space.</p>
                 </div>
-                <div class="contact-content">
-                    <div class="contact-info animate-on-scroll">
-                        <div class="contact-item">
-                            <img src="images/icon-location.svg" alt="" class="contact-icon">
-                            <div>
-                                <h4>Visit Us</h4>
-                                <p>1200 Sunset Boulevard, Suite 400<br>Beverly Hills, CA 90210</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <img src="images/icon-phone.svg" alt="" class="contact-icon">
-                            <div>
-                                <h4>Call Us</h4>
-                                <p>(310) 555-0192</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <img src="images/icon-email.svg" alt="" class="contact-icon">
-                            <div>
-                                <h4>Email Us</h4>
-                                <p>hello@prestigeestates.com</p>
-                            </div>
-                        </div>
-                    </div>
-                    <form class="contact-form animate-on-scroll" id="contactForm">
-                        <div class="form-group">
-                            <label for="name">Full Name</label>
-                            <input type="text" id="name" name="name" placeholder="Your name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000">
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your ideal property..." required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-                        <p class="form-demo-notice">This is a demo form. Messages are not delivered.</p>
-                        <div id="formStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
-                    </form>
+                <div class="step reveal" data-reveal>
+                    <span class="step__num">02</span>
+                    <h3>Curate</h3>
+                    <p>From a private global network, we present only the few residences that genuinely answer your vision.</p>
+                </div>
+                <div class="step reveal" data-reveal>
+                    <span class="step__num">03</span>
+                    <h3>Compose</h3>
+                    <p>Negotiation, architecture, interiors and stewardship — orchestrated end to end, quietly and completely.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Footer -->
-        <footer class="site-footer">
-            <div class="footer-container">
-                <div class="footer-brand">
-                    <img src="images/logo.svg" alt="Prestige Estates" class="footer-logo">
-                    <p>Defining luxury living since 2008. Your trusted partner in premium real estate.</p>
+        <!-- ====== SHOWCASE (parallax reveal) ====== -->
+        <section class="showcase" id="showcase">
+            <div class="showcase__text">
+                <span class="section-index reveal" data-reveal>(04)</span>
+                <h2 class="showcase__quote">
+                    <span class="reveal" data-reveal>“Light is the</span>
+                    <span class="reveal" data-reveal>first material</span>
+                    <span class="reveal" data-reveal>of every home.”</span>
+                </h2>
+                <p class="showcase__attr reveal" data-reveal>— The Meridian design philosophy</p>
+            </div>
+            <div class="showcase__panels">
+                <div class="panel" data-parallax="0.12">
+                    <div class="panel__fill" style="--img:linear-gradient(160deg,#2b3a4a,#0c1116)"></div>
                 </div>
-                <div class="footer-links">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#properties">Properties</a></li>
-                        <li><a href="#about">Services</a></li>
-                        <li><a href="#testimonials">Testimonials</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
+                <div class="panel" data-parallax="-0.08">
+                    <div class="panel__fill" style="--img:linear-gradient(160deg,#3a4a3f,#0e1512)"></div>
                 </div>
-                <div class="footer-services">
-                    <h4>Services</h4>
-                    <ul>
-                        <li>Property Buying</li>
-                        <li>Property Selling</li>
-                        <li>Property Management</li>
-                        <li>Investment Consulting</li>
-                    </ul>
+                <div class="panel" data-parallax="0.18">
+                    <div class="panel__fill" style="--img:linear-gradient(160deg,#4a3f2b,#15110c)"></div>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Prestige Estates. All rights reserved.</p>
+        </section>
+
+        <!-- ====== VOICES / TESTIMONIALS ====== -->
+        <section class="voices" id="voices">
+            <div class="voices__head reveal" data-reveal>
+                <span class="section-index">(05)</span>
+                <h2 class="section-title">In their<br>words</h2>
             </div>
-        </footer>
+            <div class="voices__grid">
+                <blockquote class="voice reveal" data-reveal>
+                    <p>“Meridian understood the home we wanted before we could describe it. The result is the most serene place we have ever lived.”</p>
+                    <cite>Jonathan &amp; Sarah Mitchell<span>Malibu</span></cite>
+                </blockquote>
+                <blockquote class="voice reveal" data-reveal>
+                    <p>“Their advice has consistently outperformed every other part of my portfolio. Discreet, precise, and genuinely tasteful.”</p>
+                    <cite>Robert Chen<span>San Francisco</span></cite>
+                </blockquote>
+                <blockquote class="voice reveal" data-reveal>
+                    <p>“They sold our penthouse above asking within three weeks — and made the entire process feel effortless.”</p>
+                    <cite>Alexandra Whitfield<span>Manhattan</span></cite>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- ====== CONTACT / CTA ====== -->
+        <section class="contact" id="contact">
+            <div class="contact__inner">
+                <span class="section-index reveal" data-reveal>(06)</span>
+                <h2 class="contact__title reveal" data-reveal>Begin the<br><em>conversation.</em></h2>
+                <p class="contact__sub reveal" data-reveal>
+                    Tell us what you're imagining. A Meridian advisor will respond within one business day.
+                </p>
+                <form class="contact__form reveal" data-reveal id="contactForm">
+                    <div class="field">
+                        <input type="text" id="cName" name="name" required placeholder=" ">
+                        <label for="cName">Full name</label>
+                    </div>
+                    <div class="field">
+                        <input type="email" id="cEmail" name="email" required placeholder=" ">
+                        <label for="cEmail">Email address</label>
+                    </div>
+                    <div class="field field--full">
+                        <textarea id="cMsg" name="message" rows="3" required placeholder=" "></textarea>
+                        <label for="cMsg">What are you looking for?</label>
+                    </div>
+                    <button type="submit" class="btn btn--solid btn--full">Send enquiry</button>
+                    <p class="contact__note" id="formNote" role="status" aria-live="polite">Demo form — submissions are not delivered.</p>
+                </form>
+            </div>
+        </section>
     </main>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+        <div class="footer__top">
+            <span class="footer__mark">◆ MERIDIAN</span>
+            <p>Architectural living, curated worldwide.</p>
+        </div>
+        <div class="footer__cols">
+            <div>
+                <h4>Collection</h4>
+                <a href="#collection">Residences</a>
+                <a href="#showcase">Showcase</a>
+            </div>
+            <div>
+                <h4>Studio</h4>
+                <a href="#process">Process</a>
+                <a href="#voices">Voices</a>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <a href="#contact">Enquire</a>
+                <a href="mailto:hello@meridian.estate">hello@meridian.estate</a>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <span>© 2026 Meridian Estates</span>
+            <span>Designed for the scroll.</span>
+        </div>
+    </footer>
 
     <script src="js/main.js"></script>
 </body>
